@@ -1,184 +1,323 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Northstar Customer Support</title>
-
+  <meta name="description" content="Northstar Customer Support Portal">
+  <title>Northstar | Customer Support Portal</title>
   <link rel="stylesheet" href="styles.css">
-
   <script type="module" src="src/app.js"></script>
 </head>
 
 <body>
 
-  <main>
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">N</span>
+        <span>
+          <strong>Northstar</strong>
+          <small>Customer Support</small>
+        </span>
+      </a>
 
-    <h1>Northstar Customer Support</h1>
+      <nav aria-label="Main navigation">
+        <a href="#support">Support</a>
+        <a href="#submit-request">Submit Request</a>
+        <a href="#track-request">Track Request</a>
+      </nav>
+    </div>
+  </header>
 
-    <p>Find help for your account and orders.</p>
+  <main class="container">
 
-    <section aria-labelledby="contact-heading">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">NORTHSTAR SUPPORT CENTER</span>
 
-      <h2 id="contact-heading">Contact support</h2>
+        <h1>Northstar Customer Support</h1>
 
-      <p>
-        Email:
-        <a href="mailto:support@example.com">
-          support@example.com
-        </a>
-      </p>
+        <p>
+          Find answers, submit a support request, and track
+          your ticket in one place.
+        </p>
 
-      <p>
-        Support hours: Monday through Friday,
-        9 a.m. to 5 p.m. Central Time.
-      </p>
+        <div class="hero-actions">
+          <a href="#submit-request" class="button primary">
+            Submit a Request
+          </a>
 
-      <p>
-        Please include your order number when contacting support.
-      </p>
+          <a href="#track-request" class="button secondary">
+            Track a Request
+          </a>
+        </div>
+      </div>
 
+      <div class="hero-decoration" aria-hidden="true">
+        <span>✦</span>
+      </div>
     </section>
 
-    <section aria-labelledby="faq-heading">
+    <div class="feature-grid">
 
-      <h2 id="faq-heading">Frequently asked questions</h2>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">01</span>
+        <h3>Submit a request</h3>
+        <p>Tell us about your account, order or billing issue.</p>
+      </article>
 
-      <h3>How can I check my order status?</h3>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">02</span>
+        <h3>Get a reference</h3>
+        <p>Receive a unique ticket reference for your request.</p>
+      </article>
 
-      <p>Sign in to your account and open the Orders page.</p>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">03</span>
+        <h3>Track your ticket</h3>
+        <p>Look up your saved request using your reference and email.</p>
+      </article>
 
-    </section>
+    </div>
 
-    <section aria-labelledby="request-heading">
+    <div class="support-grid" id="support">
 
-      <h2 id="request-heading">Submit a Support Request</h2>
+      <section class="panel" aria-labelledby="contact-heading">
 
+        <span class="section-label">CONTACT INFORMATION</span>
+
+        <h2 id="contact-heading">Contact support</h2>
+
+        <div class="info-item">
+          <strong>Email</strong>
+          <a href="mailto:support@example.com">
+            support@example.com
+          </a>
+        </div>
+
+        <div class="info-item">
+          <strong>Support hours</strong>
+          <p>Monday through Friday</p>
+          <p>9 a.m. to 5 p.m. Central Time</p>
+        </div>
+
+        <div class="notice">
+          Please include your order number when contacting support.
+        </div>
+
+      </section>
+
+      <section class="panel" aria-labelledby="faq-heading">
+
+        <span class="section-label">HELP CENTER</span>
+
+        <h2 id="faq-heading">Frequently asked questions</h2>
+
+        <details open>
+          <summary>How can I check my order status?</summary>
+          <p>Sign in to your account and open the Orders page.</p>
+        </details>
+
+        <details>
+          <summary>How do I track a support request?</summary>
+          <p>
+            Enter your ticket reference and the same email
+            address used to submit the request.
+          </p>
+        </details>
+
+        <details>
+          <summary>Where are my tickets stored?</summary>
+          <p>
+            This demonstration stores tickets locally in your
+            current browser. Tickets are not shared across devices.
+          </p>
+        </details>
+
+      </section>
+
+    </div>
+
+    <div class="workspace-grid">
+
+      <section
+        class="panel workspace-panel"
+        id="submit-request"
+        aria-labelledby="request-heading"
+      >
+
+        <span class="section-label">NEW REQUEST</span>
+
+        <h2 id="request-heading">Submit a Support Request</h2>
+
+        <p class="muted">
+          Complete the form below. Fields marked * are required.
+        </p>
+
+        <form id="requestForm">
+
+          <label for="name">Full Name *</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            autocomplete="name"
+            placeholder="Enter your full name"
+            required
+          >
+
+          <label for="email">Email Address *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            placeholder="name@example.com"
+            required
+          >
+
+          <label for="orderNumber">Order Number</label>
+          <input
+            type="text"
+            id="orderNumber"
+            name="orderNumber"
+            placeholder="Optional"
+          >
+
+          <label for="category">Issue Category *</label>
+
+          <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option value="Order Issue">Order Issue</option>
+            <option value="Billing Issue">Billing Issue</option>
+            <option value="Delivery Issue">Delivery Issue</option>
+            <option value="Account Issue">Account Issue</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label for="description">Describe Your Issue *</label>
+
+          <textarea
+            id="description"
+            name="description"
+            rows="5"
+            minlength="10"
+            required
+            placeholder="Describe your issue in at least 10 characters"
+          ></textarea>
+
+          <button type="submit" class="button primary">
+            Submit Support Request
+          </button>
+
+        </form>
+
+        <p id="formMessage" role="status" aria-live="polite"></p>
+
+        <div id="referencePanel" class="reference-panel" hidden>
+
+          <label for="generatedReference">
+            Your ticket reference
+          </label>
+
+          <input
+            type="text"
+            id="generatedReference"
+            readonly
+          >
+
+          <button
+            type="button"
+            id="copyReference"
+            class="button secondary"
+          >
+            Copy Ticket Reference
+          </button>
+
+          <p id="copyStatus" role="status" aria-live="polite"></p>
+
+          <p class="muted">
+            Keep this reference to track your saved request.
+          </p>
+
+        </div>
+
+      </section>
+
+      <section
+        class="panel workspace-panel"
+        id="track-request"
+        aria-labelledby="tracking-heading"
+      >
+
+        <span class="section-label">EXISTING REQUEST</span>
+
+        <h2 id="tracking-heading">Track Your Support Request</h2>
+
+        <p class="muted">
+          Enter your ticket reference and registered email address.
+        </p>
+
+        <form id="trackingForm">
+
+          <label for="ticketId">Ticket Reference *</label>
+
+          <input
+            type="text"
+            id="ticketId"
+            name="ticketId"
+            placeholder="NST-xxxxxxxx"
+            required
+          >
+
+          <label for="trackingEmail">Email Address *</label>
+
+          <input
+            type="email"
+            id="trackingEmail"
+            name="trackingEmail"
+            placeholder="Enter your registered email"
+            required
+          >
+
+          <button type="submit" class="button primary">
+            Track Support Request
+          </button>
+
+        </form>
+
+        <p
+          id="trackingMessage"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div class="notice">
+          Use the same browser and email address that you used
+          when creating your ticket.
+        </div>
+
+      </section>
+
+    </div>
+
+    <section class="project-note">
+      <strong>About this portal</strong>
       <p>
-        Complete the form below to submit a new support request.
+        Northstar Customer Support is an academic demonstration.
+        Tickets are saved in browser Local Storage.
+        No real support requests or email notifications are sent.
+        Please use sample information only.
       </p>
-
-      <form id="requestForm">
-
-        <label for="name">Full Name *</label>
-
-        <input
-          type="text"
-          id="name"
-          name="name"
-          required
-        >
-
-        <label for="email">Email Address *</label>
-
-        <input
-          type="email"
-          id="email"
-          name="email"
-          required
-        >
-
-        <label for="orderNumber">Order Number</label>
-
-        <input
-          type="text"
-          id="orderNumber"
-          name="orderNumber"
-          placeholder="Enter your order number if applicable"
-        >
-
-        <label for="category">Issue Category *</label>
-
-        <select id="category" name="category" required>
-
-          <option value="">Select a category</option>
-
-          <option value="Order Issue">Order Issue</option>
-
-          <option value="Billing Issue">Billing Issue</option>
-
-          <option value="Delivery Issue">Delivery Issue</option>
-
-          <option value="Account Issue">Account Issue</option>
-
-          <option value="Other">Other</option>
-
-        </select>
-
-        <label for="description">Describe Your Issue *</label>
-
-        <textarea
-          id="description"
-          name="description"
-          rows="5"
-          minlength="10"
-          required
-          placeholder="Describe your problem in detail"
-        ></textarea>
-
-        <button type="submit">
-          Submit Support Request
-        </button>
-
-      </form>
-
-      <p
-        id="formMessage"
-        role="status"
-        aria-live="polite"
-      ></p>
-
-    </section>
-
-    <section aria-labelledby="tracking-heading">
-
-      <h2 id="tracking-heading">Track Your Support Request</h2>
-
-      <p>
-        Enter your ticket reference and registered email address
-        to check your support request status.
-      </p>
-
-      <form id="trackingForm">
-
-        <label for="ticketId">Ticket Reference *</label>
-
-        <input
-          type="text"
-          id="ticketId"
-          name="ticketId"
-          placeholder="Example: NST-xxxxxxxx"
-          required
-        >
-
-        <label for="trackingEmail">Email Address *</label>
-
-        <input
-          type="email"
-          id="trackingEmail"
-          name="trackingEmail"
-          placeholder="Enter your registered email"
-          required
-        >
-
-        <button type="submit">
-          Track Support Request
-        </button>
-
-      </form>
-
-      <p
-        id="trackingMessage"
-        role="status"
-        aria-live="polite"
-      ></p>
-
     </section>
 
   </main>
 
-</body>
+  <footer class="site-footer">
+    <p>Northstar Customer Support Portal</p>
+    <small>CS319 | Sprint 3 | Final Project</small>
+  </footer>
 
+</body>
 </html>
