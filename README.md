@@ -162,3 +162,66 @@ Escalate unresolved billing requests to the billing team after one business day.
 ## Repository
 
 https://github.com/Ashujha2002/support-portal
+
+
+
+## Sprint 3 - Final Project
+
+Sprint 3 focuses on completing and polishing the existing
+Northstar Customer Support Portal.
+
+### Final Improvements
+
+- Redesigned customer support interface.
+- Responsive desktop and mobile layouts.
+- Improved navigation and frequently asked questions.
+- Copy Ticket Reference functionality.
+- Improved submission and tracking feedback.
+- Stronger input validation.
+- Safer handling of unavailable or damaged browser storage.
+- Additional regression tests.
+- GitHub Actions continuous integration.
+
+### Running the Final Application
+
+Use Node.js 24 and npm for automated testing.
+
+From the project root, install the dependencies:
+
+    npm ci
+
+Open index.html using the Live Server extension in VS Code.
+
+Run all automated tests:
+
+    npm test
+
+### Continuous Integration
+
+The GitHub Actions workflow is located at:
+
+    .github/workflows/ci.yml
+
+The workflow checks out the repository, configures Node.js,
+installs dependencies, checks JavaScript syntax, and runs
+the automated test suite.
+
+Workflow execution results are available at:
+
+https://github.com/Ashujha2002/support-portal/actions
+
+### Final Project Limitations
+
+This application is an academic demonstration.
+
+Tickets are saved locally in the same browser profile
+and website origin. They are not shared across devices,
+browser profiles, or different website addresses and ports.
+
+The portal does not send real support requests or emails.
+Ticket status is initially Open and is not updated by
+a real support team.
+
+Ticket lookup is not secure user authentication.
+
+Use sample customer information only.
