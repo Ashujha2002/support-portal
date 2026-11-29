@@ -5,11 +5,23 @@ import { LocalStorageTicketRepository } from "./LocalStorageTicketRepository.js"
 // Create the service when needed so that unavailable
 // browser storage does not stop the entire page from loading.
 function getTicketService() {
-  const repository = new LocalStorageTicketRepository(
-    window.localStorage
-  );
 
-  return new TicketService(repository);
+  try {
+
+    const repository =
+      new LocalStorageTicketRepository(
+        window.localStorage
+      );
+
+    return new TicketService(repository);
+
+  } catch {
+
+    throw new Error(
+      "Browser storage is unavailable. Please check your browser settings and try again."
+    );
+
+  }
 }
 
 function showMessage(element, text, type) {
